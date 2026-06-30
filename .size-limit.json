@@ -1,0 +1,51 @@
+[
+  {
+    "name": "core facade (root, brotli)",
+    "path": "dist/index.js",
+    "limit": "14 kB",
+    "brotli": true
+  },
+  {
+    "name": "mnemosyne",
+    "path": "dist/mnemosyne/index.js",
+    "limit": "12 kB",
+    "brotli": true
+  },
+  {
+    "name": "store",
+    "path": "dist/store/index.js",
+    "limit": "6 kB",
+    "brotli": true
+  },
+  {
+    "name": "identity",
+    "path": "dist/identity/index.js",
+    "limit": "6 kB",
+    "brotli": true
+  },
+  {
+    "name": "signing",
+    "path": "dist/signing/index.js",
+    "limit": "5 kB",
+    "brotli": true
+  },
+  {
+    "name": "audit",
+    "path": "dist/audit/index.js",
+    "limit": "5 kB",
+    "brotli": true
+  },
+  {
+    "name": "edge barrel",
+    "path": "dist/edge/index.js",
+    "limit": "14 kB",
+    "brotli": true
+  },
+  {
+    "name": "node entry",
+    "path": "dist/node/index.js",
+    "limit": "15 kB",
+    "brotli": true,
+    "ignore": ["node:fs", "node:path", "fs", "path"]
+  }
+]

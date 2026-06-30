@@ -1,0 +1,45 @@
+# Secrets and environment
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output
+dist/
+*.tsbuildinfo
+
+# Test and coverage
+coverage/
+.vitest/
+
+# Packed tarballs
+*.tgz
+
+# Editor and OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Benchmark and local data artifacts
+benchmarks/*.csv
+benchmarks/*.json
+*.run.json
+*.snapshot.json
+*.audit.json
+mnemosyne-store/
+# Stray local file-store directories from ad-hoc runs (e.g. a store path that resolved oddly)
+undefined/
+
+# Local continuity files, never published or committed
+TASK.md
+AGENTS.md
+AUDIT.md

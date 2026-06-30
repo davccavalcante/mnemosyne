@@ -1,0 +1,228 @@
+{
+  "name": "@takk/mnemosyne",
+  "version": "1.0.0",
+  "description": "Persistent, portable, shared memory for Massive Intelligence (IM) agents: pluggable stores, a deterministic 256-dimensional identity seed that stays stable across model swaps, masking and residency, and Ed25519-signed, SHA-256-chained tamper-evident access logs. Zero dependencies, node-free core, TypeScript-first.",
+  "keywords": [
+    "memory",
+    "agent-memory",
+    "shared-memory",
+    "persistent-memory",
+    "persona",
+    "identity",
+    "portable-memory",
+    "context",
+    "ed25519",
+    "tamper-evident",
+    "provenance",
+    "multi-agent",
+    "mcp",
+    "openai",
+    "anthropic",
+    "vercel-ai-sdk",
+    "edge",
+    "nodejs",
+    "zero-dependency",
+    "typescript"
+  ],
+  "license": "Apache-2.0",
+  "author": "David C Cavalcante <davcavalcante@proton.me> (https://takk.ag)",
+  "homepage": "https://davccavalcante.github.io/mnemosyne/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/davccavalcante/mnemosyne.git"
+  },
+  "bugs": {
+    "url": "https://github.com/davccavalcante/mnemosyne/issues"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "packageManager": "pnpm@10.34.1",
+  "bin": {
+    "mnemosyne": "./dist/cli/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "NOTICE",
+    "SPEC.md",
+    "SECURITY.md"
+  ],
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./mnemosyne": {
+      "import": {
+        "types": "./dist/mnemosyne/index.d.ts",
+        "default": "./dist/mnemosyne/index.js"
+      },
+      "require": {
+        "types": "./dist/mnemosyne/index.d.cts",
+        "default": "./dist/mnemosyne/index.cjs"
+      }
+    },
+    "./record": {
+      "import": {
+        "types": "./dist/record/index.d.ts",
+        "default": "./dist/record/index.js"
+      },
+      "require": {
+        "types": "./dist/record/index.d.cts",
+        "default": "./dist/record/index.cjs"
+      }
+    },
+    "./store": {
+      "import": {
+        "types": "./dist/store/index.d.ts",
+        "default": "./dist/store/index.js"
+      },
+      "require": {
+        "types": "./dist/store/index.d.cts",
+        "default": "./dist/store/index.cjs"
+      }
+    },
+    "./identity": {
+      "import": {
+        "types": "./dist/identity/index.d.ts",
+        "default": "./dist/identity/index.js"
+      },
+      "require": {
+        "types": "./dist/identity/index.d.cts",
+        "default": "./dist/identity/index.cjs"
+      }
+    },
+    "./context": {
+      "import": {
+        "types": "./dist/context/index.d.ts",
+        "default": "./dist/context/index.js"
+      },
+      "require": {
+        "types": "./dist/context/index.d.cts",
+        "default": "./dist/context/index.cjs"
+      }
+    },
+    "./masking": {
+      "import": {
+        "types": "./dist/masking/index.d.ts",
+        "default": "./dist/masking/index.js"
+      },
+      "require": {
+        "types": "./dist/masking/index.d.cts",
+        "default": "./dist/masking/index.cjs"
+      }
+    },
+    "./audit": {
+      "import": {
+        "types": "./dist/audit/index.d.ts",
+        "default": "./dist/audit/index.js"
+      },
+      "require": {
+        "types": "./dist/audit/index.d.cts",
+        "default": "./dist/audit/index.cjs"
+      }
+    },
+    "./signing": {
+      "import": {
+        "types": "./dist/signing/index.d.ts",
+        "default": "./dist/signing/index.js"
+      },
+      "require": {
+        "types": "./dist/signing/index.d.cts",
+        "default": "./dist/signing/index.cjs"
+      }
+    },
+    "./mcp": {
+      "import": {
+        "types": "./dist/mcp/index.d.ts",
+        "default": "./dist/mcp/index.js"
+      },
+      "require": {
+        "types": "./dist/mcp/index.d.cts",
+        "default": "./dist/mcp/index.cjs"
+      }
+    },
+    "./adapter": {
+      "import": {
+        "types": "./dist/adapter/index.d.ts",
+        "default": "./dist/adapter/index.js"
+      },
+      "require": {
+        "types": "./dist/adapter/index.d.cts",
+        "default": "./dist/adapter/index.cjs"
+      }
+    },
+    "./node": {
+      "import": {
+        "types": "./dist/node/index.d.ts",
+        "default": "./dist/node/index.js"
+      },
+      "require": {
+        "types": "./dist/node/index.d.cts",
+        "default": "./dist/node/index.cjs"
+      }
+    },
+    "./edge": {
+      "import": {
+        "types": "./dist/edge/index.d.ts",
+        "default": "./dist/edge/index.js"
+      },
+      "require": {
+        "types": "./dist/edge/index.d.cts",
+        "default": "./dist/edge/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "format": "biome format --write .",
+    "smoke:dist": "node scripts/smoke-dist.mjs",
+    "publint": "publint",
+    "attw": "attw --pack . --profile node16",
+    "size": "size-limit",
+    "verify": "pnpm run lint && pnpm run typecheck && pnpm run test && pnpm run build && pnpm run smoke:dist && pnpm run publint",
+    "prepublishOnly": "pnpm run build"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.4",
+    "@biomejs/biome": "^2.5.1",
+    "@size-limit/preset-small-lib": "^12.1.0",
+    "@types/node": "^25.0.0",
+    "publint": "^0.3.21",
+    "size-limit": "^12.1.0",
+    "tsup": "^8.5.1",
+    "tsx": "^4.22.4",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.9",
+    "@vitest/coverage-v8": "^4.1.9"
+  },
+  "peerDependencies": {
+    "@takk/keymesh": "^1.0.0",
+    "@takk/modelchain": "^1.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@takk/keymesh": {
+      "optional": true
+    },
+    "@takk/modelchain": {
+      "optional": true
+    }
+  }
+}

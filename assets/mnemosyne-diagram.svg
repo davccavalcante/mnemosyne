@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="How Mnemosyne works. A pool of agents, triage, researcher, and fixer, all read from and write to one shared memory: a namespaced, versioned, content-addressed store, shown holding the record user/profile at version 3 with a SHA-256 content address. That store is pluggable, the same interface backs an in-memory store, an edge key-value store, and a Node file store. Four guarantees surround it: a deterministic 256-dimensional identity seed that stays stable across a model swap, field-level masking with a data residency tag, a tamper-evident SHA-256 audit chain with Ed25519-signed snapshots, and memory exposed as a Model Context Protocol resource. The differentiator strip reads: portable and inspectable, on your infrastructure, not hidden in a closed daemon. A three-audience band reads the value for developers, enthusiasts, and investors.">
+  <title>How Mnemosyne works</title>
+  <desc>A pool of agents shares one namespaced, versioned, content-addressed memory backed by a pluggable store (in-memory, edge key-value, or Node file). Four guarantees surround it: a deterministic 256-dimensional identity seed stable across model swaps, masking and residency, a tamper-evident SHA-256 audit chain with Ed25519 snapshots, and memory as a Model Context Protocol resource. Portable and inspectable, on your infrastructure. Read for developers, enthusiasts, and investors.</desc>
+
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9" fill="none" stroke="#78716c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="ahb" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9" fill="none" stroke="#78716c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect x="1.5" y="1.5" width="597" height="597" rx="26" fill="#ffffff" stroke="#e7e5e4" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="40" y="50" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12.5" font-weight="500" fill="#78716c" letter-spacing="0.06em">@takk/mnemosyne</text>
+  <text x="40" y="83" font-family="Newsreader, Georgia, serif" font-size="29" font-weight="500" fill="#1c1917">How Mnemosyne works</text>
+  <line x1="40" y1="102" x2="560" y2="102" stroke="#e7e5e4" stroke-width="1"/>
+
+  <!-- ============ THE IDEA: a pool of agents shares one memory ============ -->
+  <!-- agent pool -->
+  <g>
+    <rect x="64" y="118" width="120" height="34" rx="17" fill="#fafaf9" stroke="#d6d3d1" stroke-width="1"/>
+    <g transform="translate(82, 127)" fill="none" stroke="#1c1917" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="8" cy="5" r="3.4"/>
+      <path d="M2,16 C2,11 14,11 14,16"/>
+    </g>
+    <text x="106" y="139" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="#1c1917">triage</text>
+  </g>
+  <g>
+    <rect x="240" y="118" width="120" height="34" rx="17" fill="#fafaf9" stroke="#d6d3d1" stroke-width="1"/>
+    <g transform="translate(258, 127)" fill="none" stroke="#1c1917" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="8" cy="5" r="3.4"/>
+      <path d="M2,16 C2,11 14,11 14,16"/>
+    </g>
+    <text x="282" y="139" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="#1c1917">researcher</text>
+  </g>
+  <g>
+    <rect x="416" y="118" width="120" height="34" rx="17" fill="#fafaf9" stroke="#d6d3d1" stroke-width="1"/>
+    <g transform="translate(434, 127)" fill="none" stroke="#1c1917" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="8" cy="5" r="3.4"/>
+      <path d="M2,16 C2,11 14,11 14,16"/>
+    </g>
+    <text x="458" y="139" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="#1c1917">fixer</text>
+  </g>
+
+  <!-- read/write arrows into the core (double-headed) -->
+  <path d="M124,152 C124,164 230,166 290,176" fill="none" stroke="#78716c" stroke-width="1.5" marker-start="url(#ahb)" marker-end="url(#ah)"/>
+  <path d="M300,152 L300,176" fill="none" stroke="#78716c" stroke-width="1.5" marker-start="url(#ahb)" marker-end="url(#ah)"/>
+  <path d="M476,152 C476,164 370,166 310,176" fill="none" stroke="#78716c" stroke-width="1.5" marker-start="url(#ahb)" marker-end="url(#ah)"/>
+
+  <!-- SHARED MEMORY core (hero) with a record chip -->
+  <g>
+    <rect x="120" y="178" width="360" height="74" rx="14" fill="#1c1917"/>
+    <g transform="translate(146, 196)" fill="none" stroke="#fafaf9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="12" cy="5" rx="10.5" ry="4"/>
+      <path d="M1.5,5 V15 C1.5,17.2 6.5,19 12,19 C17.5,19 22.5,17.2 22.5,15 V5"/>
+      <path d="M1.5,10 C1.5,12.2 6.5,14 12,14 C17.5,14 22.5,12.2 22.5,10"/>
+    </g>
+    <text x="182" y="203" font-family="Inter, sans-serif" font-size="15.5" font-weight="700" fill="#fafaf9">Shared memory</text>
+    <text x="182" y="222" font-family="Inter, sans-serif" font-size="11" font-weight="500" fill="#a8a29e">namespaced, versioned, content-addressed</text>
+    <!-- record chip -->
+    <rect x="182" y="230" width="270" height="16" rx="4" fill="#292524"/>
+    <text x="192" y="242" font-family="'JetBrains Mono', monospace" font-size="9.5" fill="#d6d3d1">user/profile  v3  fact  sha256 9f2c</text>
+  </g>
+
+  <!-- fan from the core to the four guarantees -->
+  <path d="M300,252 L300,266" fill="none" stroke="#78716c" stroke-width="1.5"/>
+  <line x1="99" y1="266" x2="501" y2="266" stroke="#78716c" stroke-width="1.5"/>
+  <line x1="99" y1="266" x2="99" y2="284" stroke="#78716c" stroke-width="1.5" marker-end="url(#ah)"/>
+  <line x1="233" y1="266" x2="233" y2="284" stroke="#78716c" stroke-width="1.5" marker-end="url(#ah)"/>
+  <line x1="367" y1="266" x2="367" y2="284" stroke="#78716c" stroke-width="1.5" marker-end="url(#ah)"/>
+  <line x1="501" y1="266" x2="501" y2="284" stroke="#78716c" stroke-width="1.5" marker-end="url(#ah)"/>
+
+  <!-- ============ FOUR GUARANTEES (architecture + features) ============ -->
+  <!-- 1. Pluggable store -->
+  <g>
+    <rect x="40" y="286" width="118" height="92" rx="12" fill="#fafaf9" stroke="#d6d3d1" stroke-width="1"/>
+    <g transform="translate(56, 300)" fill="none" stroke="#1c1917" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="0" y="0" width="16" height="5" rx="1.5"/>
+      <rect x="0" y="7" width="16" height="5" rx="1.5"/>
+      <rect x="0" y="14" width="16" height="5" rx="1.5"/>
+    </g>
+    <text x="56" y="334" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#1c1917">Pluggable store</text>
+    <text x="56" y="352" font-family="Inter, sans-serif" font-size="10" font-weight="500" fill="#57534e">in-memory, edge KV,</text>
+    <text x="56" y="366" font-family="Inter, sans-serif" font-size="10" font-weight="500" fill="#57534e">file, one interface</text>
+  </g>
+  <!-- 2. Deterministic identity -->
+  <g>
+    <rect x="174" y="286" width="118" height="92" rx="12" fill="#fafaf9" stroke="#d6d3d1" stroke-width="1"/>
+    <g transform="translate(190, 299)" fill="none" stroke="#1c1917" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="9" cy="9" r="8.4"/>
+      <circle cx="9" cy="7" r="2.5"/>
+      <path d="M4.4,14.8 C4.4,11 13.6,11 13.6,14.8"/>
+    </g>
+    <text x="190" y="334" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#1c1917">Identity seed</text>
+    <text x="190" y="352" font-family="Inter, sans-serif" font-size="10" font-weight="500" fill="#57534e">256-d, stable across</text>
+    <text x="190" y="366" font-family="Inter, sans-serif" font-size="10" font-weight="500" fill="#57534e">a model swap</text>
+  </g>
+  <!-- 3. Masking + residency -->
+  <g>
+    <rect x="308" y="286" width="118" height="92" rx="12" fill="#fafaf9" stroke="#d6d3d1" stroke-width="1"/>
+    <g transform="translate(324, 299)" fill="none" stroke="#1c1917" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9,1 L17,4.5 V10 C17,15 13,18 9,19 C5,18 1,15 1,10 V4.5 Z"/>
+      <line x1="5.5" y1="9" x2="12.5" y2="9"/>
+    </g>
+    <text x="324" y="334" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#1c1917">Masking</text>
+    <text x="324" y="352" font-family="Inter, sans-serif" font-size="10" font-weight="500" fill="#57534e">redact, hash, partial,</text>
+    <text x="324" y="366" font-family="Inter, sans-serif" font-size="10" font-weight="500" fill="#57534e">plus a residency tag</text>
+  </g>
+  <!-- 4. Tamper-evident audit + signing -->
+  <g>
+    <rect x="442" y="286" width="118" height="92" rx="12" fill="#f0fdf4" stroke="#15803d" stroke-width="1.2"/>
+    <g transform="translate(458, 300)" fill="none" stroke="#15803d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="0" y="3" width="7" height="7" rx="2"/>
+      <rect x="11" y="3" width="7" height="7" rx="2"/>
+      <line x1="7" y1="6.5" x2="11" y2="6.5"/>
+      <path d="M1.5,14 l2.5,2.5 l4.5,-4.5" stroke-width="1.6"/>
+    </g>
+    <text x="458" y="334" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#166534">Audit chain</text>
+    <text x="458" y="352" font-family="Inter, sans-serif" font-size="10" font-weight="500" fill="#15803d">SHA-256 chain plus</text>
+    <text x="458" y="366" font-family="Inter, sans-serif" font-size="10" font-weight="500" fill="#15803d">Ed25519 snapshots</text>
+  </g>
+
+  <!-- MCP line -->
+  <text x="300" y="400" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="500" fill="#78716c">exposed as a Model Context Protocol resource, node-free, zero runtime dependencies</text>
+
+  <!-- ============ THE DIFFERENTIATOR (investor positioning) ============ -->
+  <g>
+    <rect x="40" y="414" width="520" height="86" rx="14" fill="#ffffff" stroke="#1c1917" stroke-width="1.5"/>
+    <!-- model-swap identity highlight -->
+    <g transform="translate(62, 434)">
+      <rect x="0" y="0" width="58" height="26" rx="13" fill="#fafaf9" stroke="#d6d3d1" stroke-width="1"/>
+      <text x="29" y="17" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10" fill="#57534e">GPT</text>
+      <line x1="62" y1="13" x2="92" y2="13" stroke="#78716c" stroke-width="1.5" marker-end="url(#ah)"/>
+      <rect x="96" y="0" width="64" height="26" rx="13" fill="#fafaf9" stroke="#d6d3d1" stroke-width="1"/>
+      <text x="128" y="17" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10" fill="#57534e">Claude</text>
+      <path d="M168,13 l4,4 l8,-8" fill="none" stroke="#15803d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="186" y="17" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="#15803d">same fingerprint, drift 0</text>
+    </g>
+    <text x="62" y="486" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#1c1917">Portable and inspectable, on your infrastructure, not hidden in a closed daemon.</text>
+  </g>
+
+  <!-- Divider before the audience band -->
+  <line x1="40" y1="518" x2="560" y2="518" stroke="#e7e5e4" stroke-width="1"/>
+
+  <!-- Three-audience value band -->
+  <g transform="translate(40, 532)">
+    <g fill="none" stroke="#1c1917" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M7,3 L2,9 L7,15"/>
+      <path d="M16,3 L21,9 L16,15"/>
+    </g>
+    <text x="30" y="13" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#1c1917" letter-spacing="0.03em">FOR DEVELOPERS</text>
+    <text x="0" y="33" font-family="Inter, sans-serif" font-size="10.5" font-weight="500" fill="#57534e">One store interface,</text>
+    <text x="0" y="47" font-family="Inter, sans-serif" font-size="10.5" font-weight="500" fill="#57534e">remember and recall.</text>
+  </g>
+  <g transform="translate(224, 532)">
+    <g fill="none" stroke="#1c1917" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="9" r="9"/>
+      <path d="M11,4 L13.2,9 L11,14 L8.8,9 Z"/>
+    </g>
+    <text x="30" y="13" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#1c1917" letter-spacing="0.03em">THE IDEA</text>
+    <text x="0" y="33" font-family="Inter, sans-serif" font-size="10.5" font-weight="500" fill="#57534e">One memory the whole</text>
+    <text x="0" y="47" font-family="Inter, sans-serif" font-size="10.5" font-weight="500" fill="#57534e">swarm shares, portable.</text>
+  </g>
+  <g transform="translate(408, 532)">
+    <g fill="none" stroke="#1c1917" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M2,15 L8,8 L12,12 L20,3"/>
+      <path d="M15,3 L20,3 L20,8"/>
+    </g>
+    <text x="30" y="13" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#1c1917" letter-spacing="0.03em">FOR INVESTORS</text>
+    <text x="0" y="33" font-family="Inter, sans-serif" font-size="10.5" font-weight="500" fill="#57534e">The portable memory</text>
+    <text x="0" y="47" font-family="Inter, sans-serif" font-size="10.5" font-weight="500" fill="#57534e">standard for agents.</text>
+  </g>
+</svg>
